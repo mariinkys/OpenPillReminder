@@ -1,0 +1,3 @@
+- fix: first pill date was saved one day early in time zones west of UTC (#28)
+- note: if you live in the Americas, check the first pill date in Settings and pick it again if it's wrong
+- chore: updated dependencies
