@@ -47,12 +47,11 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.mariinkys.openPillReminder.model.SettingsState
 import dev.mariinkys.openPillReminder.model.ThemeMode
+import dev.mariinkys.openPillReminder.model.datePickerMillisToLocalDate
 import dev.mariinkys.openPillReminder.model.toDisplayString
 import dev.mariinkys.openPillReminder.R
 import dev.mariinkys.openPillReminder.model.toLocalizedDisplayString
-import java.time.Instant
 import java.time.LocalTime
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -501,9 +500,7 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(onClick = {
                     datePickerState.selectedDateMillis?.let { millis ->
-                        val date = Instant.ofEpochMilli(millis)
-                            .atZone(ZoneId.systemDefault())
-                            .toLocalDate()
+                        val date = datePickerMillisToLocalDate(millis)
                         onSettingsChange(settings.copy(firstPillDate = date))
                     }
                     @Suppress("AssignedValueIsNeverRead")
